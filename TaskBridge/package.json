@@ -1,0 +1,25 @@
+{
+  "name": "taskflow-root",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install-all": "npm install && npm install --workspace=client && npm install --workspace=server",
+    "client-dev": "npm run dev --workspace=client",
+    "server-dev": "npm run server --workspace=server",
+    "build": "echo 'Root build skipped. Use build-client or build-server'",
+    "build-client": "npm run build --workspace=client",
+    "build-server": "npm run build --workspace=server",
+    "start": "npm start --workspace=server"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "serve": "^14.2.4"
+  }
+}
